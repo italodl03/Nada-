@@ -3,9 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Quer namorar comigo? 💖</title>
+<title>Pergunta</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@600;800&display=swap">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
 :root{--pink:#ff6fa5;--pink-d:#e0457f;--pink-l:#ffd6e7;--cream:#fff5f9;--ink:#8a2b55;color-scheme:light}
 *{box-sizing:border-box}
@@ -28,7 +27,7 @@ button{font:inherit;font-weight:800;font-size:20px;border:0;border-radius:999px;
 #yes{background:linear-gradient(135deg,#ff7eb3,var(--pink-d));box-shadow:0 6px 0 #b8326a,0 10px 20px rgba(224,69,127,.4);animation:pulse 1.2s infinite}
 #yes:active{transform:translateY(4px);box-shadow:0 2px 0 #b8326a}
 @keyframes pulse{50%{transform:scale(1.07)}}
-#no{background:#b9a3ae;box-shadow:0 6px 0 #8f7b85;pointer-events:none;cursor:not-allowed;transition:left .45s ease,top .45s ease}
+#no{background:#b9a3ae;box-shadow:0 6px 0 #8f7b85;pointer-events:none;cursor:not-allowed}
 #no.run{position:fixed;z-index:5}
 #done{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;flex-direction:column;
   background:linear-gradient(160deg,#ffe3ef,#ffc4dc 55%,#ffb3d1);padding:20px}
@@ -39,44 +38,41 @@ button{font:inherit;font-weight:800;font-size:20px;border:0;border-radius:999px;
 #shot p{margin:0;font-weight:800;font-size:20px}
 .actions{display:flex;flex-direction:column;gap:10px;margin-top:18px;width:min(92vw,420px)}
 .actions button,.actions a{font-size:17px;padding:13px 18px;text-decoration:none;text-align:center;border-radius:999px;font-weight:800;color:#fff}
-.save{background:var(--pink-d)}.wa{background:#1fa855}
-#msg{margin-top:10px;font-size:14px;font-weight:700;text-align:center;max-width:420px;min-height:20px}
+.wa{background:#1fa855}
 </style>
 </head>
 <body>
 
 <div class="card" id="main">
-  <span class="corner c1">🎀</span><span class="corner c2">🌸</span><span class="corner c3">🧸</span><span class="corner c4">💗</span>
-  <div class="bear">🧸</div>
+  <span class="corner c1">✿</span><span class="corner c2">𑣲</span><span class="corner c3">𑣲</span><span class="corner c4">✿</span>
+  <div class="bear">✿</div>
   <h1>Quer namorar comigo?</h1>
-  <p class="sub">Pensa com carinho… 🥺💕</p>
+  <p class="sub">Pensa com carinho… ✿</p>
   <div class="btns">
-    <button id="yes">Sim 💖</button>
-    <button id="no" disabled aria-disabled="true">Não 💔</button>
+    <button id="yes">Sim ✿</button>
+    <button id="no" disabled aria-disabled="true">Não 𑣲</button>
   </div>
 </div>
 
 <div id="done">
   <div id="shot">
-    <span class="corner c1">🎀</span><span class="corner c2">🌸</span><span class="corner c3">🧸</span><span class="corner c4">💗</span>
-    <div class="big">💖</div>
+    <span class="corner c1">✿</span><span class="corner c2">𑣲</span><span class="corner c3">𑣲</span><span class="corner c4">✿</span>
+    <div class="big">𑣲</div>
     <h2>Te amo meu docinho</h2>
-    <p>🍭 🌷 🧸 🌷 🍭</p>
+    <p>✿ 𑣲 ✿ 𑣲 ✿</p>
   </div>
   <div class="actions">
-    <button class="save" id="saveBtn">💾 Salvar imagem</button>
-    <a class="wa" id="waBtn" target="_blank" rel="noopener">📲 Abrir WhatsApp</a>
+    <a class="wa" id="waBtn" target="_blank" rel="noopener">Abrir WhatsApp ✿</a>
   </div>
-  <div id="msg"></div>
 </div>
 
 <script>
 const PHONE = "5585981294277";
-const WA = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent("Eu disse SIM! 💖 Te amo meu docinho 🧸🌷 (anexa a imagem que salvei)");
+const WA = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent("Eu disse SIM! ✿ Te amo meu docinho 𑣲");
 document.getElementById("waBtn").href = WA;
 
 // corações flutuando
-const emo = ["💗","💖","🌸","🎀","🧸","✨","🍭","💕"];
+const emo = ["𑣲","✿"];
 setInterval(() => {
   const e = document.createElement("span");
   e.className = "floaty";
@@ -100,43 +96,13 @@ function moveNo(){
 }
 const holder = document.createElement("span");
 no.addEventListener("click", e => e.preventDefault());
-setInterval(moveNo, 1000);
+setInterval(moveNo, 500);
 
 // SIM
-let blob = null;
-const msg = document.getElementById("msg");
-async function makeImage(){
-  if (blob) return blob;
-  const canvas = await html2canvas(document.getElementById("shot"), {scale:2, backgroundColor:null});
-  blob = await new Promise(r => canvas.toBlob(r, "image/png"));
-  return blob;
-}
-async function saveImage(){
-  try{
-    const b = await makeImage();
-    const dl = window.claude ? await claude.use("downloads") : null;
-    if (dl){
-      await dl.save({filename:"te-amo-meu-docinho.png", data:b});
-    } else {
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(b); a.download = "te-amo-meu-docinho.png";
-      document.body.appendChild(a); a.click(); a.remove();
-    }
-    msg.textContent = "Imagem salva! 💖 Agora anexe ela no WhatsApp 📎";
-    return true;
-  }catch(err){
-    msg.textContent = "Não consegui salvar. Toque em “Salvar imagem” 💕";
-    return false;
-  }
-}
-document.getElementById("saveBtn").addEventListener("click", saveImage);
-
-document.getElementById("yes").addEventListener("click", async () => {
+document.getElementById("yes").addEventListener("click", () => {
   no.style.display = "none";
   document.getElementById("done").classList.add("show");
-  msg.textContent = "Salvando a imagem… 💕";
-  const ok = await saveImage();
-  if (ok) window.open(WA, "_blank", "noopener");
+  window.open(WA, "_blank", "noopener");
 });
 </script>
 </body>
