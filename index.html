@@ -97,13 +97,13 @@ function moveNo(){
 no.addEventListener("click", e => e.preventDefault());
 setInterval(moveNo, 500);
 
-// SIM: mostra a tela e abre o WhatsApp depois de 5 segundos
+// SIM: mostra a tela e abre o WhatsApp depois de 3 segundos
 document.getElementById("yes").addEventListener("click", () => {
   no.style.display = "none";
   document.getElementById("done").classList.add("show");
   setTimeout(() => {
     window.location.href = WA;
-  }, 5000);
+  }, 3000);
 });
 </script>
 </body>
